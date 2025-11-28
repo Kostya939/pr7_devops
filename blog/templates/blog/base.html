@@ -1,25 +1,28 @@
-{% load static %}
+{% load blog_tags %}
 <!DOCTYPE html>
-<html lang="uk">
+<html>
 <head>
-    <meta charset="utf-8">
-    <title>{% block title %}My Blog{% endblock %}</title>
-    <link href="{% static 'css/blog.css' %}" rel="stylesheet">
+  <title>{% block title %}My Blog{% endblock %}</title>
+  {% load static %}
+  <link href="{% static 'css/blog.css' %}" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <h1><a href="{% url 'blog:post_list' %}">My Blog</a></h1>
-    </header>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-    <aside>
-        <h3>Про автора</h3>
-        <p>Я — Козачок Костянтин Юрійович, студент Державного університету телекомунікацій.
-            Цікавлюсь програмуванням, веброзробкою та сучасними ІТ-технологіями.</p>
-    </aside>
-    <footer>
-        <p>Практична робота №5 — Django Blog</p>
-    </footer>
+  <div id="content">{% block content %}{% endblock %}</div>
+
+  <div id="sidebar">
+    <h2>Мій блог</h2>
+    <p>Я вже написав {% total_posts %} статей.</p>
+
+    <h3>Останні дописи</h3>
+    {% show_latest_posts 3 %}
+
+    <h3>Найбільш коментовані</h3>
+    {% get_most_commented_posts as most_commented_posts %}
+    <ul>
+      {% for p in most_commented_posts %}
+        <li><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
 </body>
 </html>
