@@ -1,5 +1,6 @@
-body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; }
-header h1 a { text-decoration: none; color: inherit; }
-article { border-bottom: 1px solid #ddd; padding: 15px 0; }
-.date { color: #666; font-size: 0.9em; }
-aside { margin-top: 20px; background:#f9f9f9; padding:10px; border-radius:6px; }
+body { font-family: sans-serif; margin: 40px; }
+#sidebar { float: right; width: 30%; }
+#content { width: 65%; float: left; }
+h1, h2 { color: #333; }
+.tags a { font-size: 14px; color: #0077cc; }
+.comment { margin-bottom: 15px; padding: 10px; border-left: 3px solid #ddd; }
